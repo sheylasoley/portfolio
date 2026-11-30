@@ -43,17 +43,17 @@
 ### Yoast SEO
 > [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)
 
-- [ ] Installieren (Suchbegriff: Yoast SEO)
-- [ ] Yoast AI deaktivieren (Einstellungen)
-- [ ] Website-Grundlagen ausfüllen (v.a. Bild)
-- [ ] Umarbeitung der Titel erzwingen > aktivieren
-- [ ] Zeige Projektkategorien in den Suchergebnissen > deaktivieren, weil keine Archiv-Pages
-- [ ] autoren-Archive, Datums-Archive & Format-Archive deaktivieren
-- [ ] Seiten: SEO-Titel & Beschreibung
-- [ ] Projekte: SEO-Titel & Beschreibung
-- [ ] robots.txt checken
-- [ ] sitemap.xml checken
-- [ ] llms.txt aktivieren & checken
+- [ x] Installieren (Suchbegriff: Yoast SEO)
+- [ x] Yoast AI deaktivieren (Einstellungen)
+- [ x] Website-Grundlagen ausfüllen (v.a. Bild)
+- [ x] Umarbeitung der Titel erzwingen > aktivieren
+- [xx ] Zeige Projektkategorien in den Suchergebnissen > deaktivieren, weil keine Archiv-Pages (nicht weil wir )
+- [ x] autoren-Archive, Datums-Archive & Format-Archive deaktivieren
+- [ x] Seiten: SEO-Titel & Beschreibung
+- [ x] Projekte: SEO-Titel & Beschreibung
+- [ x] robots.txt checken
+- [ x] sitemap.xml checken
+- [ x] llms.txt aktivieren & checken
 
 ### All in One WP Security
 > [All-In-One Security (AIOS)](https://wordpress.org/plugins/all-in-one-wp-security-and-firewall/)
