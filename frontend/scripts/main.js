@@ -1,3 +1,20 @@
+// -> Exakte Höhe des klebenden Headers messen (für bündiges Einrasten der Abschnitte)
+const stickyHeader = document.querySelector('[data-layout="header"]');
+
+if (stickyHeader) {
+    const setStickyOffset = () => {
+        const top = parseFloat(getComputedStyle(stickyHeader).top) || 0;
+        document.documentElement.style.setProperty(
+            '--sticky-offset',
+            (top + stickyHeader.offsetHeight) + 'px'
+        );
+    };
+
+    setStickyOffset();
+    window.addEventListener('load', setStickyOffset);
+    new ResizeObserver(setStickyOffset).observe(stickyHeader);
+}
+
 // -> Menü (Hamburger) auf dem Handy
 const header = document.querySelector('[data-layout="header"]');
 const menuToggle = document.querySelector('[data-menu-toggle]');

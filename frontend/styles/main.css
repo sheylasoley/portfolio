@@ -17,7 +17,8 @@
     --header-pad: 16px;
     --header-height: calc(var(--logo-height) - 2 * var(--logo-trim) + 2 * var(--header-pad));
     --admin-bar: 0px;
-    --section-height: calc(100svh - var(--header-height) - var(--admin-bar));
+    --sticky-offset: calc(var(--header-height) + var(--admin-bar));
+    --section-height: calc(100svh - var(--sticky-offset));
     /* fonts */
     --font-base: "Manrope", sans-serif;
     --font-h1: normal 800 64px/120% "Manrope", sans-serif;
@@ -46,6 +47,9 @@ body {
 
 html {
     scroll-behavior: smooth;
+    /* WordPress setzt mit der Adminleiste selbst ein scroll-padding-top.
+       Das würde zu unserem Abstand addiert und einen Streifen erzeugen. */
+    scroll-padding-top: 0 !important;
 }
 
 /* Einrasten beim Scrollen: nur auf Seiten mit Modulen (Startseite) */
@@ -63,7 +67,7 @@ html:has([data-module]) {
 /* Styling of all available layout components. */
 [data-layout="header"] {
     padding: var(--header-pad) 64px;
-    background-color: var(--color-accent);
+    background-color: var(--color-dark);
     position: sticky;
     top: var(--admin-bar);
     z-index: 100;
@@ -94,7 +98,7 @@ html:has([data-module]) {
 
             a {
                 text-decoration: none;
-                color: var(--color-black);
+                color: var(--color-white);
                 font-size: 22px;
                 font-weight: 700;
                 transition: color 0.2s ease;
@@ -231,7 +235,7 @@ html:has([data-module]) {
     overflow: clip;
     position: relative;
     width: 100%;
-    scroll-margin-top: calc(var(--header-height) + var(--admin-bar));
+    scroll-margin-top: var(--sticky-offset);
     scroll-snap-align: start;
 }
 [data-module="example"] {
@@ -255,11 +259,12 @@ html:has([data-module]) {
     }
 }
 [data-module="hero-front"] {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 560px;
+    min-height: var(--section-height);
 
     & > .image {
         position: absolute;
@@ -273,7 +278,7 @@ html:has([data-module]) {
     & > .title {
         position: relative;
         color: var(--color-highlight);
-        font-size: clamp(48px, 14vw, 180px);
+        font-size: clamp(48px, min(14vw, 26vh), 180px);
         font-weight: 800;
         line-height: 100%;
         text-transform: uppercase;
@@ -593,10 +598,6 @@ html:has([data-module]) {
     [data-layout="header"] {
         padding: var(--header-pad) 40px;
     }
-
-    [data-module="hero-front"] {
-        height: 460px;
-    }
 }
 
 /* BREAKPOINT: md */
@@ -644,7 +645,7 @@ html:has([data-module]) {
             right: 0;
             padding: 0 var(--gap-around) var(--gap-around);
             padding-left: calc(var(--gap-around) + var(--menu-indent));
-            background-color: var(--color-accent);
+            background-color: var(--color-dark);
 
             .nav {
                 flex-direction: column;
@@ -679,8 +680,6 @@ html:has([data-module]) {
     }
 
     [data-module="hero-front"] {
-        height: 360px;
-
         & > .subtitle {
             font-size: 16px;
         }
@@ -744,8 +743,6 @@ html:has([data-module]) {
 /* BREAKPOINT: sm */
 @media (max-width: 640px) {
     [data-module="hero-front"] {
-        height: 430px;
-
         & > .subtitle {
             font-size: 20px;
         }
