@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Hintergrund: dunkles Grau aus dem Header -->
+  <rect width="64" height="64" rx="16" fill="#444146"/>
+  <!-- Bubble-S im Stil des Logos (Lime-Highlight) -->
+  <path d="M44.5 19.5 C41 13, 22 12.5, 20.5 22.5 C19 32, 44 30.5, 43.5 42 C43 53, 24 54, 18.5 45.5"
+        fill="none" stroke="#eeffb8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dickere, runde Enden wie bei den Buchstaben im Logo -->
+  <circle cx="44.5" cy="19.5" r="7.5" fill="#eeffb8"/>
+  <circle cx="18.5" cy="45.5" r="7.5" fill="#eeffb8"/>
+</svg>
