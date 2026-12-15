@@ -280,7 +280,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealSections.forEach((section) => revealObserver.observe(section));
 
-// -> Eigener Cursor: Bubble, die der Maus weich folgt (nur mit Maus, nicht auf Touch-Geräten)
+// -> Eigener Cursor: kleiner Punkt, der der Maus weich folgt (nur mit Maus, nicht auf Touch-Geräten)
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const cursor = document.createElement('div');
     const dot = document.createElement('div');
@@ -298,6 +298,19 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let cursorY = 0;
     let visible = false;
 
+    // -> Sucht die erste sichtbare Hintergrundfarbe unter der Maus und prüft, ob sie dunkel ist
+    const isDark = (element) => {
+        while (element && element.nodeType === 1) {
+            const color = getComputedStyle(element).backgroundColor.match(/[\d.]+/g);
+            if (color && (color[3] === undefined || Number(color[3]) > 0.5)) {
+                const [r, g, b] = color.map(Number);
+                return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+            }
+            element = element.parentElement;
+        }
+        return false;
+    };
+
     window.addEventListener('pointermove', (event) => {
         if (event.pointerType !== 'mouse') {
             return;
@@ -311,8 +324,10 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
             visible = true;
             cursor.classList.add('is-visible');
         }
-        // -> Über Links, Buttons und dem Kartenstapel wird die Bubble größer
+        // -> Über Links, Buttons und dem Kartenstapel wird der Punkt etwas größer
         cursor.classList.toggle('is-hover', Boolean(event.target.closest('a, button, [data-slider]')));
+        // -> Über dunklen Flächen wird der Punkt weiß
+        cursor.classList.toggle('is-on-dark', isDark(event.target));
     });
 
     document.documentElement.addEventListener('mouseleave', () => {
@@ -323,9 +338,9 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
     window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
 
-    // -> Bubble läuft der Maus leicht hinterher
+    // -> Punkt läuft der Maus minimal hinterher
     const follow = () => {
-        const ease = reduceMotion.matches ? 1 : 0.2;
+        const ease = reduceMotion.matches ? 1 : 0.35;
         cursorX += (mouseX - cursorX) * ease;
         cursorY += (mouseY - cursorY) * ease;
         cursor.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
