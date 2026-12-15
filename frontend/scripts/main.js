@@ -280,3 +280,56 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealSections.forEach((section) => revealObserver.observe(section));
 
+// -> Eigener Cursor: Bubble, die der Maus weich folgt (nur mit Maus, nicht auf Touch-Geräten)
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cursor = document.createElement('div');
+    const dot = document.createElement('div');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    cursor.className = 'cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    dot.className = 'cursor-dot';
+    cursor.append(dot);
+    document.body.append(cursor);
+    document.documentElement.classList.add('has-cursor');
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let cursorX = 0;
+    let cursorY = 0;
+    let visible = false;
+
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') {
+            return;
+        }
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        if (!visible) {
+            // -> Beim Hereinkommen direkt an die Maus springen
+            cursorX = mouseX;
+            cursorY = mouseY;
+            visible = true;
+            cursor.classList.add('is-visible');
+        }
+        // -> Über Links, Buttons und dem Kartenstapel wird die Bubble größer
+        cursor.classList.toggle('is-hover', Boolean(event.target.closest('a, button, [data-slider]')));
+    });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+        visible = false;
+        cursor.classList.remove('is-visible');
+    });
+
+    window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+    window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+
+    // -> Bubble läuft der Maus leicht hinterher
+    const follow = () => {
+        const ease = reduceMotion.matches ? 1 : 0.2;
+        cursorX += (mouseX - cursorX) * ease;
+        cursorY += (mouseY - cursorY) * ease;
+        cursor.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
+        requestAnimationFrame(follow);
+    };
+    follow();
+}
