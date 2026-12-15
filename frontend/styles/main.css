@@ -101,15 +101,11 @@ html:has([data-module]) {
                 color: var(--color-white);
                 font-size: 22px;
                 font-weight: 700;
-                padding-bottom: 4px;
-                /* Unterstreichung, die beim Hover von links nach rechts wächst */
-                background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 3px;
-                transition: color 0.2s ease, background-size 0.3s ease;
+                transition: color 0.2s ease;
 
                 &:hover,
                 &:focus-visible {
                     color: var(--color-highlight);
-                    background-size: 100% 3px;
                 }
             }
         }
@@ -230,21 +226,6 @@ html:has([data-module]) {
             color: var(--color-highlight);
             font-weight: 700;
             text-decoration: none;
-            transition: background-color 0.2s ease;
-
-            .back-arrow {
-                display: inline-block;
-                transition: translate 0.25s ease;
-            }
-
-            &:hover,
-            &:focus-visible {
-                background-color: var(--color-black);
-
-                .back-arrow {
-                    translate: -6px 0;
-                }
-            }
         }
     }
 }
@@ -406,7 +387,7 @@ html:has([data-module]) {
         overflow: hidden;
         text-decoration: none;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-        transition: transform 0.3s ease, opacity 0.3s ease, translate 0.3s ease;
+        transition: transform 0.3s ease, opacity 0.3s ease;
         -webkit-user-drag: none;
 
         &[data-pos="0"] {
@@ -441,7 +422,6 @@ html:has([data-module]) {
             height: 100%;
             object-fit: cover;
             filter: grayscale(100%);
-            transition: filter 0.4s ease;
             -webkit-user-drag: none;
         }
 
@@ -481,7 +461,6 @@ html:has([data-module]) {
             border-radius: 50%;
             background-color: var(--color-dark);
             cursor: pointer;
-            transition: width 0.3s ease, background-color 0.3s ease;
 
             &.active {
                 width: 40px;
@@ -604,232 +583,6 @@ html:has([data-module]) {
 
 /* Styling of utility classes, can be added anywhere in the project. */
 
-/* =====================================================================
-   ANIMATIONEN
-   Versteckte Startzustände gelten nur, wenn JavaScript läuft (.js)
-   und niemand im System "Bewegung reduzieren" eingestellt hat.
-   ===================================================================== */
-
-/* -> Seitenübergang: Projektbild wächst von der Karte in die Projektseite */
-@media (prefers-reduced-motion: no-preference) {
-    @view-transition {
-        navigation: auto;
-    }
-}
-
-[data-layout="header"] {
-    view-transition-name: site-header;
-}
-
-::view-transition-group(*) {
-    animation-duration: 0.5s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-::view-transition-old(*),
-::view-transition-new(*) {
-    height: 100%;
-    object-fit: cover;
-}
-
-/* -> Projektkarte: oberste Karte wird beim Hover farbig und hebt sich leicht */
-@media (hover: hover) {
-    [data-module="work"] .card[data-pos="0"]:hover {
-        translate: 0 -6px;
-
-        .image {
-            filter: grayscale(0%);
-        }
-    }
-}
-
-[data-module="work"] .card[data-pos="0"]:focus-visible .image {
-    filter: grayscale(0%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-    /* -> Hero: Bild zoomt heraus, Titel baut sich Buchstabe für Buchstabe auf */
-    .js [data-module="hero-front"] {
-        & > .image {
-            animation: hero-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        }
-
-        & > .title:not(.is-split) {
-            /* Falls das Script nicht lädt, erscheint der Titel trotzdem */
-            opacity: 0;
-            animation: appear 0s 1.5s forwards;
-        }
-
-        & > .title .word {
-            display: inline-block;
-            white-space: nowrap;
-        }
-
-        & > .title .char {
-            display: inline-block;
-            animation: char-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-            animation-delay: calc(min(var(--i), 14) * 35ms + 150ms);
-        }
-
-        & > .subtitle {
-            animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
-        }
-    }
-
-    /* -> Titel der Abschnitte gleiten von unten aus einer Maske */
-    .js .title > .mask {
-        display: block;
-        overflow: clip;
-        padding-block: 0.08em;
-        margin-block: -0.08em;
-    }
-
-    .js .title > .mask > .mask-inner {
-        display: block;
-        transition: translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s;
-    }
-
-    .js :not(.is-visible) > .title > .mask > .mask-inner {
-        translate: 0 110%;
-    }
-
-    /* -> Restliche Inhalte erscheinen nacheinander */
-    .js .reveal-item {
-        transition:
-            opacity 0.7s ease calc(var(--i, 0) * 120ms + 150ms),
-            translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 120ms + 150ms);
-    }
-
-    .js :not(.is-visible) > .reveal-item {
-        opacity: 0;
-        translate: 0 32px;
-    }
-
-    /* -> Work: Karten werden nacheinander auf den Stapel ausgeteilt */
-    .js:not(.vt-arrival) [data-module="work"]:not(.is-visible) .card {
-        opacity: 0;
-        translate: 0 -120px;
-        rotate: 12deg;
-    }
-
-    [data-module="work"].is-revealing .card {
-        transition:
-            transform 0.3s ease,
-            opacity 0.4s ease,
-            translate 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.15),
-            rotate 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.15);
-
-        &[data-pos="2"] {
-            transition-delay: 0.15s;
-        }
-
-        &[data-pos="1"] {
-            transition-delay: 0.3s;
-        }
-
-        &[data-pos="0"] {
-            transition-delay: 0.45s;
-        }
-    }
-
-    [data-module="work"] .arrow {
-        transition: color 0.2s ease, opacity 0.5s ease 0.9s;
-    }
-
-    .js [data-module="work"]:not(.is-visible) .arrow {
-        opacity: 0;
-    }
-
-    /* -> About: Bild wird mit einer Wischbewegung aufgedeckt */
-    .js [data-module="about"] > .image {
-        clip-path: inset(0 0 0 0);
-        transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) 0.3s;
-    }
-
-    .js [data-module="about"]:not(.is-visible) > .image {
-        clip-path: inset(0 100% 0 0);
-    }
-
-    /* -> Contact: Social-Icons springen nacheinander herein */
-    [data-module="contact"] .socials a {
-        transition:
-            scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 80ms + 600ms),
-            transform 0.2s ease;
-    }
-
-    .js [data-module="contact"]:not(.is-visible) .socials a {
-        scale: 0;
-    }
-
-    @media (hover: hover) {
-        [data-module="contact"] .socials a:hover {
-            transform: scale(1.1) rotate(-6deg);
-        }
-    }
-
-    [data-module="contact"] .socials a:focus-visible {
-        transform: scale(1.1) rotate(-6deg);
-    }
-
-    /* -> Mobile-Menü: Menüpunkte erscheinen nacheinander */
-    @media (max-width: 768px) {
-        [data-layout="header"] .nav-item {
-            opacity: 0;
-            translate: 0 -8px;
-            transition: opacity 0.3s ease, translate 0.3s ease;
-        }
-
-        [data-layout="header"].open .nav-item {
-            opacity: 1;
-            translate: 0 0;
-            transition-delay: calc(var(--i, 0) * 60ms + 150ms);
-        }
-    }
-}
-
-/* -> Wer im System weniger Bewegung möchte, bekommt alles ohne Animation */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    ::before,
-    ::after {
-        animation-duration: 0.01ms !important;
-        animation-delay: 0s !important;
-        transition-duration: 0.01ms !important;
-        transition-delay: 0s !important;
-    }
-}
-
-@keyframes hero-zoom {
-    from {
-        scale: 1.15;
-    }
-}
-
-@keyframes char-in {
-    from {
-        opacity: 0;
-        translate: 0 40%;
-    }
-}
-
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        translate: 0 20px;
-    }
-}
-
-@keyframes appear {
-    to {
-        opacity: 1;
-    }
-}
-
 /* BREAKPOINT: 3xl */
 @media (max-width: 1514px) {}
 
@@ -885,6 +638,7 @@ html:has([data-module]) {
         }
 
         .nav-container {
+            display: none;
             position: absolute;
             top: 100%;
             left: 0;
@@ -892,10 +646,6 @@ html:has([data-module]) {
             padding: 0 var(--gap-around) var(--gap-around);
             padding-left: calc(var(--gap-around) + var(--menu-indent));
             background-color: var(--color-dark);
-            /* Geschlossen: von unten weggeschnitten und für Tastatur/Screenreader versteckt */
-            visibility: hidden;
-            clip-path: inset(0 0 100% 0);
-            transition: clip-path 0.4s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s linear 0.4s;
 
             .nav {
                 flex-direction: column;
@@ -909,26 +659,7 @@ html:has([data-module]) {
         }
 
         &.open .nav-container {
-            visibility: visible;
-            clip-path: inset(0 0 0 0);
-            transition-delay: 0s;
-        }
-
-        /* Hamburger wird zum X */
-        .menu-toggle span {
-            transition: transform 0.3s ease, opacity 0.2s ease;
-        }
-
-        &.open .menu-toggle span:nth-child(1) {
-            transform: translateY(9px) rotate(45deg);
-        }
-
-        &.open .menu-toggle span:nth-child(2) {
-            opacity: 0;
-        }
-
-        &.open .menu-toggle span:nth-child(3) {
-            transform: translateY(-9px) rotate(-45deg);
+            display: block;
         }
     }
 

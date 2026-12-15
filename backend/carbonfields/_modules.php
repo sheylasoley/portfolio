@@ -62,7 +62,6 @@ function render_modules (): void {
                 ]);
                 $module['projects'] = array_map(function ($id) {
                     $project = get_project_by_id($id);
-                    $project['id'] = $id;
                     $project['url'] = get_permalink($id);
                     return $project;
                 }, $project_ids);
