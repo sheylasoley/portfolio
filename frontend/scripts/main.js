@@ -219,6 +219,22 @@ if (heroTitle) {
     heroTitle.classList.add('is-split');
 }
 
+// -> Pfeil im Hero: zum nächsten Abschnitt scrollen, egal welches Modul folgt
+document.querySelectorAll('[data-scroll-down]').forEach((arrow) => {
+    const next = arrow.closest('[data-module]').nextElementSibling;
+    if (!next) {
+        arrow.remove();
+        return;
+    }
+    if (next.id) {
+        arrow.setAttribute('href', '#' + next.id);
+    }
+    arrow.addEventListener('click', (event) => {
+        event.preventDefault();
+        next.scrollIntoView();
+    });
+});
+
 // -> Abschnitte einblenden, sobald sie ins Bild kommen
 const revealSections = document.querySelectorAll(
     '[data-module]:not([data-module="hero-front"]), [data-page="project"] > section'

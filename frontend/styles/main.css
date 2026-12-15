@@ -314,6 +314,35 @@ html:has([data-module]) {
         font-weight: 700;
         text-wrap: balance;
     }
+
+    /* Pfeil nach unten: führt zum nächsten Abschnitt */
+    & > .scroll-down {
+        position: absolute;
+        bottom: clamp(16px, 4vh, 40px);
+        left: 50%;
+        translate: -50% 0;
+        width: 56px;
+        height: 56px;
+        color: var(--color-highlight);
+        transition: color 0.2s ease;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 22px;
+            height: 22px;
+            border-right: 5px solid currentColor;
+            border-bottom: 5px solid currentColor;
+            transform: translate(-50%, -75%) rotate(45deg);
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-white);
+        }
+    }
 }
 [data-module="work"] {
     --card-w: max(240px, min(520px, 70vw, calc((var(--section-height) - 330px) * 4 / 3)));
@@ -675,6 +704,13 @@ html:has([data-module]) {
         & > .subtitle {
             animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
         }
+
+        /* Pfeil erscheint nach dem Titel und pulsiert dann nach unten */
+        & > .scroll-down {
+            animation:
+                scroll-down-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s both,
+                pulse-down 1.6s ease-in-out 1.9s infinite;
+        }
     }
 
     /* -> Titel der Abschnitte gleiten von unten aus einer Maske */
@@ -821,6 +857,27 @@ html:has([data-module]) {
     from {
         opacity: 0;
         translate: 0 20px;
+    }
+}
+
+@keyframes scroll-down-in {
+    from {
+        opacity: 0;
+        translate: -50% -20px;
+    }
+}
+
+@keyframes pulse-down {
+    0%,
+    100% {
+        translate: -50% 0;
+        scale: 1;
+        opacity: 1;
+    }
+    50% {
+        translate: -50% 12px;
+        scale: 1.15;
+        opacity: 0.6;
     }
 }
 
