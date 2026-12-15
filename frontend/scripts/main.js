@@ -20,6 +20,11 @@ const header = document.querySelector('[data-layout="header"]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 
 if (header && menuToggle) {
+    // -> Reihenfolge für das gestaffelte Einblenden der Menüpunkte
+    header.querySelectorAll('.nav-item').forEach((item, index) => {
+        item.style.setProperty('--i', index);
+    });
+
     menuToggle.addEventListener('click', () => {
         const isOpen = header.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', isOpen);
@@ -48,6 +53,8 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
 
     let active = 0;
     let animating = false;
+    // -> Während die Karten ausgeteilt werden, sind Klicks gesperrt
+    const isBusy = () => animating || section.classList.contains('is-revealing');
     let moved = false;
     let startX = 0;
     let dragX = 0;
@@ -58,7 +65,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
         dot.className = 'dot';
         dot.setAttribute('aria-label', 'Projekt ' + (index + 1));
         dot.addEventListener('click', () => {
-            if (animating) {
+            if (isBusy()) {
                 return;
             }
             active = index;
@@ -80,7 +87,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
 
     // -> Oberste Karte wegfliegen lassen, danach kommt sie nach hinten
     const flyAway = (direction) => {
-        if (total < 2 || animating) {
+        if (total < 2 || isBusy()) {
             return;
         }
         animating = true;
@@ -99,6 +106,30 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
             card.style.transition = '';
             animating = false;
         }, 300);
+    };
+
+    // -> Vorherige Karte von der Seite zurück auf den Stapel fliegen lassen
+    const flyIn = (direction) => {
+        if (total < 2 || isBusy()) {
+            return;
+        }
+        animating = true;
+        const index = (active - 1 + total) % total;
+        const card = cards[index];
+        card.style.transition = 'none';
+        card.style.transform = 'translateX(' + direction * 600 + 'px) rotate(' + direction * 25 + 'deg)';
+        card.style.opacity = '0';
+        active = index;
+        render();
+        card.getBoundingClientRect();
+        card.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
+        card.style.transform = '';
+        card.style.opacity = '';
+
+        setTimeout(() => {
+            card.style.transition = '';
+            animating = false;
+        }, 350);
     };
 
     // -> Wischen mit Maus oder Finger
@@ -127,7 +158,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
     };
 
     slider.addEventListener('pointerdown', (event) => {
-        if (total < 2 || animating || (event.pointerType === 'mouse' && event.button !== 0)) {
+        if (total < 2 || isBusy() || (event.pointerType === 'mouse' && event.button !== 0)) {
             return;
         }
         moved = false;
@@ -150,13 +181,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
 
     // -> Pfeile
     if (prev) {
-        prev.addEventListener('click', () => {
-            if (animating) {
-                return;
-            }
-            active = (active - 1 + total) % total;
-            render();
-        });
+        prev.addEventListener('click', () => flyIn(-1));
     }
     if (next) {
         next.addEventListener('click', () => flyAway(-1));
@@ -164,3 +189,78 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
 
     render();
 });
+
+// -> Hero: Titel Buchstabe für Buchstabe aufbauen
+const heroTitle = document.querySelector('[data-module="hero-front"] > .title');
+
+if (heroTitle) {
+    const text = heroTitle.textContent.trim();
+    let index = 0;
+    heroTitle.setAttribute('aria-label', text);
+    heroTitle.textContent = '';
+
+    text.split(/\s+/).forEach((word, wordIndex) => {
+        if (wordIndex > 0) {
+            heroTitle.append(' ');
+        }
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+        wordSpan.setAttribute('aria-hidden', 'true');
+        Array.from(word).forEach((letter) => {
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'char';
+            letterSpan.textContent = letter;
+            letterSpan.style.setProperty('--i', index++);
+            wordSpan.append(letterSpan);
+        });
+        heroTitle.append(wordSpan);
+    });
+
+    heroTitle.classList.add('is-split');
+}
+
+// -> Abschnitte einblenden, sobald sie ins Bild kommen
+const revealSections = document.querySelectorAll(
+    '[data-module]:not([data-module="hero-front"]), [data-page="project"] > section'
+);
+
+revealSections.forEach((section) => {
+    // -> Titel in eine Maske packen, damit er von unten hereingleiten kann
+    const title = section.querySelector(':scope > .title');
+    if (title) {
+        const mask = document.createElement('span');
+        const inner = document.createElement('span');
+        mask.className = 'mask';
+        inner.className = 'mask-inner';
+        inner.append(...title.childNodes);
+        mask.append(inner);
+        title.append(mask);
+    }
+
+    // -> Restliche Inhalte nacheinander einblenden (Bilder, Slider und Socials haben eigene Animationen)
+    Array.from(section.children).forEach((child, index) => {
+        child.style.setProperty('--i', index);
+        if (!child.matches('.title, .image, .slider-wrap, .socials')) {
+            child.classList.add('reveal-item');
+        }
+    });
+
+    section.querySelectorAll('.socials a').forEach((link, index) => {
+        link.style.setProperty('--i', index);
+    });
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+            return;
+        }
+        const section = entry.target;
+        section.classList.add('is-visible', 'is-revealing');
+        setTimeout(() => section.classList.remove('is-revealing'), 1200);
+        revealObserver.unobserve(section);
+    });
+}, { rootMargin: '0px 0px -25% 0px' });
+
+revealSections.forEach((section) => revealObserver.observe(section));
+
