@@ -76,6 +76,17 @@ html:has([data-module]) {
     justify-content: space-between;
     align-items: center;
 
+    /* Logo führt immer zur Startseite */
+    .logo-link {
+        display: block;
+        transition: scale 0.25s ease;
+
+        &:hover,
+        &:focus-visible {
+            scale: 1.05;
+        }
+    }
+
     .logo {
         display: block;
         height: var(--logo-height);
