@@ -518,8 +518,8 @@ html:has([data-module]) {
     background-color: var(--color-dark);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
+    gap: 40px 64px;
+    align-items: center;
     align-content: center;
 
     & > .title {
@@ -538,14 +538,38 @@ html:has([data-module]) {
         border-radius: 12px;
         object-fit: cover;
         filter: grayscale(100%);
+        transition: filter 0.4s ease, scale 0.4s ease;
     }
 
-    & > .text {
+    /* -> Foto wird beim Hovern farbig, wie die Projektkarten */
+    @media (hover: hover) {
+        & > .image:hover {
+            filter: grayscale(0%);
+            scale: 1.02;
+        }
+    }
+
+    & > .content {
+        max-width: 60ch;
+    }
+
+    & .lead {
+        margin-bottom: 24px;
+        color: var(--color-highlight);
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 120%;
+    }
+
+    & .text {
         color: var(--color-white);
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 150%;
-        text-align: right;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 165%;
+
+        & p + p {
+            margin-top: 1em;
+        }
     }
 }
 [data-module="contact"] {
@@ -832,7 +856,10 @@ html:has([data-module]) {
     /* -> About: Bild wird mit einer Wischbewegung aufgedeckt */
     .js [data-module="about"] > .image {
         clip-path: inset(0 0 0 0);
-        transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) 0.3s;
+        transition:
+            clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) 0.3s,
+            filter 0.4s ease,
+            scale 0.4s ease;
     }
 
     .js [data-module="about"]:not(.is-visible) > .image {
@@ -1102,8 +1129,12 @@ html:has([data-module]) {
             width: 60%;
         }
 
-        & > .text {
+        & > .content {
             text-align: center;
+        }
+
+        & .lead {
+            font-size: 26px;
         }
     }
 

@@ -21,6 +21,7 @@ Container::make('post_meta', 'Module')
             ->add_fields('about', 'About me', [
                 Field::make('text', 'title', 'Titel')->set_required(),
                 Field::make('image', 'image', 'Bild')->set_required(),
+                Field::make('text', 'lead', 'Einstiegssatz')->set_help_text('Kurzer Satz, der gross in Lime über dem Text steht, z. B. "Video ist meine Leidenschaft."'),
                 Field::make('rich_text', 'text', 'Text')->set_required(),
             ])
             // -> contact
