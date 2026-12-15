@@ -7,11 +7,6 @@ Container::make('post_meta', 'Module')
     ->where('post_type', '=', 'page')
     ->add_fields([
         Field::make('complex', 'modules', 'Module')
-            // -> example
-            ->add_fields('example', 'Beispiel', [
-                Field::make('text', 'title', 'Titel')->set_required(),
-                Field::make('image', 'image', 'Bild')->set_required(),
-            ])
             // -> hero_front
             ->add_fields('hero_front', 'Hero Startseite', [
                 Field::make('image', 'image', 'Bild')->set_required(),
@@ -49,7 +44,6 @@ function render_modules (): void {
     foreach ($modules as $module) {
         // -> Modifiziere die Daten des Moduls, falls nötig, basierend auf dem Modultyp
         switch ($module['_type']) {
-            case 'example':
             case 'hero_front':
             case 'about':
                 $module['image'] = get_media_by_id($module['image'], 'full');

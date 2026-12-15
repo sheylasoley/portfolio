@@ -1,9 +1,8 @@
-/*--- My Font ---*/
-/*regular*/
-/*@font-face {
-    font-family: 'Name';
+/*--- Manrope (variable Schrift: alle Stärken von 200 bis 800 in einer Datei) ---*/
+@font-face {
+    font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('../assets/fonts/filename.woff2') format('woff2');
-}*/
+    src: url('../assets/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+}

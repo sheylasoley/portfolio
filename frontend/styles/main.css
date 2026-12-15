@@ -268,26 +268,6 @@ html:has([data-module]) {
     scroll-margin-top: var(--sticky-offset);
     scroll-snap-align: start;
 }
-[data-module="example"] {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    & > .image {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        inset: 0;
-    }
-    & > .title {
-        position: relative;
-        color: white;
-        font: var(--font-h1);
-        text-align: center;
-    }
-}
 [data-module="hero-front"] {
     box-sizing: border-box;
     display: flex;
@@ -1000,7 +980,8 @@ html:has([data-module]) {
             top: 100%;
             left: 0;
             right: 0;
-            padding: 0 var(--gap-around) var(--gap-around);
+            /* Oben Platz lassen, weil das Logo etwas über den Header hinausragt */
+            padding: calc(var(--logo-trim) + 16px) var(--gap-around) var(--gap-around);
             padding-left: calc(var(--gap-around) + var(--menu-indent));
             background-color: var(--color-dark);
             /* Geschlossen: von unten weggeschnitten und für Tastatur/Screenreader versteckt */
